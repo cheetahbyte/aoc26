@@ -1,0 +1,7 @@
+# Personal puzzle inputs (keep Advent of Code inputs out of public repositories).
+day*/input.txt
+
+# Local binaries and test artifacts.
+/aoc26
+*.test
+coverage.out
