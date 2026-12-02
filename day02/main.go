@@ -6,6 +6,11 @@ import (
 	"github.com/cheetahbyte/aoc26/harness"
 )
 
+const (
+	colors       = "roygbv"
+	sortedColors = "rvbgyo"
+)
+
 func At(target string, slice []string) int {
 	index := -1
 	for i, val := range slice {
@@ -17,43 +22,32 @@ func At(target string, slice []string) int {
 	return index
 }
 
-func absInt(x int) int {
-	return absDiffInt(x, 0)
-}
-
-func absDiffInt(x, y int) int {
-	if x < y {
-		return y - x
-	}
-	return x - y
-}
-
 func main() {
 	harness.Main("day02", part1, part2)
-	// red (r), orange (o), yellow (y), green (g), blue (b), and violet (v).
 }
 
-func distance(program, colors []string) int {
+func distance(program, colors string) int {
 	currentPosition := 0
 	dst := 0
-	for _, instruction := range program {
-		instructionAt := At(instruction, colors)
-		steps := (instructionAt - currentPosition + 6) % 6
+
+	for i := 0; i < len(program); i++ {
+		instructionAt := strings.IndexByte(colors, program[i])
+
+		steps := (instructionAt - currentPosition + len(colors)) % len(colors)
 		if steps == 0 {
-			steps = 6
+			steps = len(colors)
 		}
 
 		dst += steps
 		currentPosition = instructionAt
 	}
+
 	return dst
 }
 
 func part1(input string) (any, error) {
-	splitted := strings.Split(input, "")
-	colors := []string{"r", "o", "y", "g", "b", "v"}
 
-	d := distance(splitted, colors)
+	d := distance(input, colors)
 
 	return d, nil
 }
@@ -69,19 +63,12 @@ func sort(input []string) map[string]int {
 }
 
 func part2(input string) (any, error) {
-	splitted := strings.Split(input, "")
-	colors := []string{"r", "o", "y", "g", "b", "v"}
-	sortedColors := []string{"r", "v", "b", "g", "y", "o"}
-
-	buckets := sort(splitted)
-
-	sorted := make([]string, 0, len(splitted))
+	var sorted strings.Builder
 
 	for _, color := range sortedColors {
-		sorted = append(sorted, strings.Split(strings.Repeat(color, buckets[color]), "")...)
+		c := string(color)
+		sorted.WriteString(strings.Repeat(c, strings.Count(input, c)))
 	}
 
-	d := distance(sorted, colors)
-
-	return d, nil
+	return distance(sorted.String(), colors), nil
 }
