@@ -52,16 +52,6 @@ func part1(input string) (any, error) {
 	return d, nil
 }
 
-func sort(input []string) map[string]int {
-	// rybryb -> rrbbyy
-	var buckets = make(map[string]int)
-	for _, val := range input {
-		buckets[val] += 1
-	}
-
-	return buckets
-}
-
 func part2(input string) (any, error) {
 	var sorted strings.Builder
 
